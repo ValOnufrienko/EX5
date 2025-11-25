@@ -1,0 +1,35 @@
+def count_case_percentages(filename):
+    total_letters = 0
+    lower_count = 0
+    upper_count = 0
+
+    with open(filename, 'r', encoding='utf-8') as f:
+        for line in f:
+            for ch in line:
+                if ch.isalpha():
+                    total_letters += 1
+                    if ch.islower():
+                        lower_count += 1
+                    elif ch.isupper():
+                        upper_count += 1
+
+    if total_letters == 0:
+        return None  # або помилка — немає букв
+
+    pct_lower = lower_count / total_letters * 100
+    pct_upper = upper_count / total_letters * 100
+
+    return {
+        'total_letters': total_letters,
+        'lower_count': lower_count,
+        'upper_count': upper_count,
+        'pct_lower': pct_lower,
+        'pct_upper': pct_upper
+    }
+
+# Приклад використання
+filename = '1184.txt.utf-8'  # замініть на свій шлях до файлу
+result = count_case_percentages(filename)
+print(f"Усього літер: {result['total_letters']}")
+print(f"Малих: {result['lower_count']} ({result['pct_lower']:.2f} %)")
+print(f"Великих: {result['upper_count']} ({result['pct_upper']:.2f} %)")
